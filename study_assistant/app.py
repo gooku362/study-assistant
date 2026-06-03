@@ -342,12 +342,12 @@ class StudyApp(tk.Tk):
         self.set_status(title, busy=True)
 
         def err(exc: Exception) -> None:
-            messagebox.showerror("错误", str(exc))
+            messagebox.showerror("Error", str(exc))
             if on_error:
                 on_error(exc)
 
         def fin() -> None:
-            self.set_status("就绪", busy=False)
+            self.set_status("Ready", busy=False)
             if on_finally:
                 on_finally()
 

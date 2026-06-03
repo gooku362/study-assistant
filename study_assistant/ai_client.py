@@ -28,27 +28,27 @@ class AITutor:
     def chat(self, prompt: str, image_path: str | Path | None = None, engine_name: str | None = None) -> str:
         engine = self.config.get_engine(engine_name or self.config.current_engine_name)
         if not engine:
-            raise AIError("未配置可用 AI 引擎，请先在“AI 设置”中填写模型信息。")
+            raise AIError("No AI engine is configured. Please open AI Settings and enter model information.")
         return self._chat_with_engine(engine, prompt, image_path)
 
     def vision_chat(self, prompt: str, image_path: str | Path) -> str:
         engine = self.config.get_engine(self.config.vision_engine_name)
         if not engine:
-            raise AIError("未配置视觉模型，请先在“AI 设置”中指定支持图片的模型。")
+            raise AIError("No vision model is configured. Please open AI Settings and choose a model that supports images.")
         return self._chat_with_engine(engine, prompt, image_path)
 
     def _chat_with_engine(self, engine: AIEngineConfig, prompt: str, image_path: str | Path | None = None) -> str:
         try:
             from openai import OpenAI
         except Exception as exc:
-            raise AIError("缺少 openai 依赖，请运行 pip install -r requirements.txt") from exc
+            raise AIError("The openai package is missing. Please run: pip install -r requirements.txt") from exc
 
         api_key = self.config.resolved_api_key(engine)
         if not api_key:
             env_name = self.config.env_key_for(engine.name)
-            raise AIError(f"AI 引擎【{engine.name}】没有 API Key。请在 AI 设置中填写，或设置环境变量 {env_name}。")
+            raise AIError(f"AI engine '{engine.name}' has no API key. Please enter one in AI Settings or set the environment variable {env_name}.")
         if not engine.model:
-            raise AIError(f"AI 引擎【{engine.name}】没有填写模型名。")
+            raise AIError(f"AI engine '{engine.name}' has no model name configured.")
 
         try:
             client = OpenAI(api_key=api_key, base_url=engine.base_url or None)
@@ -68,4 +68,4 @@ class AITutor:
             )
             return response.choices[0].message.content or ""
         except Exception as exc:
-            raise AIError(f"{engine.name} 调用失败：{exc}") from exc
+            raise AIError(f"{engine.name} call failed: {exc}") from exc

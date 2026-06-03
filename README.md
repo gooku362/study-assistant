@@ -157,7 +157,7 @@ pip install -r requirements.txt
 python -m study_assistant
 ```
 
-The first launch creates a local `data/` directory containing an empty SQLite database. Configure an OpenAI-compatible API endpoint in **AI Settings** to enable AI features (the application also runs without AI configured — only the AI Suite buttons will be inactive).
+The first launch creates a local `data/` directory containing an empty SQLite database. Configure an OpenAI-compatible API endpoint in **AI Settings** to enable AI features. The application also runs without AI configured; non-AI features continue to work, and AI actions will prompt for an API key.
 
 ### Packaging
 
